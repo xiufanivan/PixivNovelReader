@@ -2,6 +2,26 @@
 
 一款专注于 Pixiv 小说的 Android 阅读器，基于开源项目 [Pixez Flutter](https://github.com/Notsfsssf/pixez-flutter) 裁剪改造，遵循 GPL-3.0 协议。
 
+## 界面预览
+
+> 以下截图使用演示数据生成，仅用于展示界面布局与阅读体验。
+
+| 书架 | 发现 |
+| --- | --- |
+| ![书架](screenshots/shot_shelf.png) | ![发现](screenshots/shot_discover.png) |
+
+| 排行榜 | 小说简介 |
+| --- | --- |
+| ![排行榜](screenshots/shot_rank.png) | ![小说简介](screenshots/shot_intro.png) |
+
+| 阅读正文 | 正文搜索 |
+| --- | --- |
+| ![阅读正文](screenshots/shot_reader.png) | ![正文搜索](screenshots/shot_search.png) |
+
+| 阅读设置 | 我的 |
+| --- | --- |
+| ![阅读设置](screenshots/shot_reading_settings.png) | ![我的](screenshots/shot_me.png) |
+
 ## 功能
 
 - Pixiv 账号登录 / Token 登录，自动获取个人信息
