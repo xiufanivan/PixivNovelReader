@@ -1,0 +1,90 @@
+/*
+ * Copyright (C) 2020. by perol_notsf, All rights reserved
+ *
+ * This program is free software: you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * this program. If not, see <http://www.gnu.org/licenses/>.
+ *
+ */
+
+import 'package:material_ui/material_ui.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:pixez/features/user/sort_group.dart';
+import 'package:pixez/core/i18n.dart';
+import 'package:pixez/core/types.dart';
+import 'package:pixez/data/network/api_client.dart';
+import 'package:pixez/features/user/user_list.dart';
+import 'package:pixez/data/stores/account_store.dart';
+class FollowList extends ConsumerStatefulWidget {
+  final int id;
+  final bool? isNovel;
+  final bool? isFollowMe;
+
+  FollowList({Key? key, required this.id, this.isNovel, this.isFollowMe})
+    : super(key: key);
+
+  @override
+  ConsumerState<FollowList> createState() => _FollowListState();
+}
+
+class _FollowListState extends ConsumerState<FollowList> {
+  late FutureGet futureGet;
+  String restrict = 'public';
+  bool _isNovel = false;
+  bool _isFollowMe = false;
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    _isNovel = widget.isNovel ?? false;
+    _isFollowMe = widget.isFollowMe ?? false;
+    futureGet = _isFollowMe
+        ? () => apiClient.getFollowUser(widget.id, restrict)
+        : () => apiClient.getUserFollowing(widget.id, restrict);
+    super.initState();
+  }
+
+  Widget buildHeader() {
+    final accountNow = ref.watch(accountStoreProvider).now;
+    return Visibility(
+      visible: accountNow != null && int.parse(accountNow.userId) == widget.id,
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: SortGroup(
+          children: [I18n.of(context).public, I18n.of(context).private],
+          onChange: (index) {
+            setState(() {
+              restrict = index == 0 ? 'public' : 'private';
+              futureGet = () => apiClient.getUserFollowing(widget.id, restrict);
+            });
+          },
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: <Widget>[
+        PainterList(
+          futureGet: futureGet,
+          isNovel: _isNovel,
+          header: Container(height: _isFollowMe ? 0 : 45),
+        ),
+        if (!_isFollowMe) buildHeader(),
+      ],
+    );
+  }
+}
