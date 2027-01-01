@@ -2,6 +2,20 @@
 
 一款专注于 Pixiv 小说的 Android 阅读器，基于开源项目 [Pixez Flutter](https://github.com/Notsfsssf/pixez-flutter) 裁剪改造，遵循 GPL-3.0 协议。
 
+## 使用方法
+
+### 下载安装
+
+前往 GitHub Releases 发布页面下载最新 APK：
+
+**[点击下载最新版本 APK](https://github.com/xiufanivan/PixivNovelReader/releases/latest)**
+
+1. 打开上面的发布页面，在最新版本的 **Assets** 中下载 `.apk` 安装包。
+2. 在手机上安装 APK（首次安装需允许浏览器或文件管理器“安装未知应用”）。
+3. 打开应用，登录 Pixiv 账号或使用 Token 登录。
+4. 登录后可在「发现」浏览推荐、排行榜和搜索小说，在「书架」查看最近阅读、动态、收藏与追更。
+5. 阅读时点击屏幕中间可呼出上下工具栏，使用目录、正文搜索、评论和阅读设置等功能。
+
 ## 界面预览
 
 > 以下截图使用演示数据生成，仅用于展示界面布局与阅读体验。
