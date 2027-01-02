@@ -181,7 +181,7 @@ class _NovelMePageState extends ConsumerState<NovelMePage>
                   const SizedBox(height: 18),
                   Center(
                     child: Text(
-                      'Pixiv 小说工坊 · v0.3.27',
+                      'Pixiv 小说工坊 · v0.3.28',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 11,
